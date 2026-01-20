@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Color Palette Extractor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+   <div class="app-wrapper">
+    <nav class="glass-nav">
+        <h1>Palette Studio</h1>
+        <div class="nav-actions">
+            <label for="imageInput" class="btn-secondary">Add Images</label>
+            <button id="exportBtn" class="btn-primary" style="display:none;">Export PNG</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="dropZone" class="drop-zone">
+            <div class="drop-zone-content">
+                <div class="icon-circle" id="plusButton">＋</div>
+                <h2>Create a new palette</h2>
+                <p>Drag photos here to extract their essence.</p>
+                <input type="file" id="imageInput" accept="image/*" multiple style="display:none;">
+            </div>
+        </div>
+
+        <section id="resultSection" style="display:none;">
+            <div class="section-header">
+                <h3>Extracted Colors</h3>
+                <p class="hint">Click to copy hex code</p>
+            </div>
+            <div id="paletteContainer" class="palette-grid"></div>
+        </section>
+    </main>
+
+    <canvas id="canvas" style="display:none;"></canvas>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>

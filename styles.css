@@ -1,0 +1,210 @@
+:root {
+    --system-blue: #007AFF;
+    --bg-color: #F5F5F7;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --text-primary: #1D1D1F;
+    --text-secondary: #86868B;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+.glass-nav {
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 0.5px solid rgba(0,0,0,0.1);
+    z-index: 100;
+}
+
+.glass-nav h1 { font-size: 1.2rem; font-weight: 600; margin: 0; }
+
+.container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+
+/* The Hero Drop Zone */
+.drop-zone {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 80px 20px;
+    border: 2px dashed rgba(0,0,0,0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+}
+
+.drop-zone:hover {
+    background: #fff;
+    transform: scale(1.01);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background: var(--system-blue);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 20px;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--system-blue);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 980px; /* Fully rounded Apple style */
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    color: var(--system-blue);
+    font-weight: 500;
+    cursor: pointer;
+    margin-right: 20px;
+}
+
+/* Palette Grid */
+.palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.swatch {
+    aspect-ratio: 1 / 1;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.swatch:hover { transform: scale(1.05); }
+
+/* Copy Notification */
+.swatch.copied::after {
+    content: 'Copied';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.9);
+    color: #000;
+    padding: 4px 12px;
+    border-radius: 10px;
+}
+
+.section-header {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.section-header h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.03em;
+}
+
+.swatch {
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.swatch span {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: monospace;
+}
+
+/* Add a subtle animation when images are loading */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+.loading { animation: pulse 1.5s infinite; }
+
+/* Navigation Buttons */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px; /* Professional spacing between actions */
+}
+
+.btn-text {
+    color: var(--system-blue);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.btn-text:hover {
+    background: rgba(0, 122, 255, 0.1);
+}
+
+.btn-primary {
+    background: var(--system-blue);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 980px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.85;
+}
+
+/* Section Spacing */
+.container {
+    padding-top: 60px; /* More space below nav */
+}
+
+#resultSection {
+    margin-top: 80px; /* Large separation between upload and results */
+    padding-bottom: 100px;
+}
+
+.section-header {
+    margin-bottom: 40px; /* Better spacing before the grid starts */
+}
+
+.icon-circle {
+    cursor: pointer; /* Makes it feel clickable */
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon-circle:active {
+    transform: scale(0.9); /* Subtle press feedback */
+}
